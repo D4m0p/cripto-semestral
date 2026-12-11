@@ -28,7 +28,8 @@
 {% block main_class %}{% endblock %}
 {% block wrap_class %}{% endblock %}
 {% block main %}
-  {% set first = challenges["0"] %}
+  {% set k0 = grupo[0][0] %}
+  {% set first = challenges[k0] %}
   {% set ns = namespace(pts=0) %}
   {% for k, _ in grupo %}{% set ns.pts = ns.pts + challenges[k].score %}{% endfor %}
 
@@ -40,15 +41,15 @@
         <div>
           <p class="cs-intro">Plataforma de retos de seguridad para contratos inteligentes. Cada reto es un contrato real en una red de prueba: léalo, encuentre el fallo y consiga la flag.</p>
           <p class="cs-onair"><span class="cs-dot"></span>Reto seleccionado</p>
-          <p class="cs-meta" id="cs-meta">Nivel 00 · {{ first.score }} puntos</p>
-          <p class="cs-tag" id="cs-tag">{{ info["0"].tag }}</p>
+          <p class="cs-meta" id="cs-meta">Nivel {{ "%02d"|format(k0|int) }} · {{ first.score }} puntos</p>
+          <p class="cs-tag" id="cs-tag">{{ info[k0].tag }}</p>
         </div>
         <div class="cs-art" id="cs-art"></div>
       </div>
 
       <div class="cs-title-wrap"><div class="cs-title" id="cs-title"></div></div>
 
-      <p class="cs-blurb" id="cs-blurb">{{ info["0"].blurb }}</p>
+      <p class="cs-blurb" id="cs-blurb">{{ info[k0].blurb }}</p>
 
       <div class="cs-player">
         <a class="cs-go" id="cs-go" href="{{ first.href|e }}" aria-label="Abrir el reto seleccionado">
@@ -142,6 +143,6 @@
 
     document.querySelectorAll(".cs-row").forEach((r) =>
       r.addEventListener("click", () => select(r.dataset.level)));
-    document.addEventListener("DOMContentLoaded", () => select("0"));
+    document.addEventListener("DOMContentLoaded", () => select("{{ grupo[0][0] }}"));
   </script>
 {% endblock %}
