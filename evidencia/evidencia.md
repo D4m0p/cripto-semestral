@@ -51,18 +51,21 @@ Validación en el contrato base (`checkFlag`): **True**
 
 El depósito del servidor deja en la cadena `(hash, v, r, s)`. Nada impide reutilizar esa firma en `extractFunds`: vacía el saldo del contrato y habilita `getFlag()`.
 
-- Contrato del reto: `0x9Db7414734A6CBA021685D5a4E8629514E168E03`
-- Flag obtenida: `278006288442971143551211639231510921166`
-- Observación: firma reutilizada del deposito del bloque 168
+- Contrato del reto: `0x2749dDA95Fc561f07A497C73aD0fcDB21B8d549d`
+- Flag obtenida: `122798443074296274606124166757510614868`
+- Observación: firma reutilizada del depósito del bloque 19
 
 | # | Transacción | Hash | Bloque | Gas | Estado |
 |---|---|---|---|---|---|
-| 1 | extractFunds(b'?\xbd\xd6\xb9\x1c`\xcb\xf1\xbc\x16B\xd, 28, b'?!\xf6\x81\x90Z$\xb7\x8e\xbbd\x8c>\x94, b'9\xd2+\xee\x87\xd0\x91Gx\x08\xab#n y\x) | `0x5a741ef4f57a9aadf1478aaacbabd4a9a151f35b166a560f5ae5451b30d8cd05` | 170 | 37312 | OK |
-| 2 | validateFlag(contrato, flag) | `0x8cea3d8a79670fb76f5939be5799d781ec033a31d93ee12b07f2ccf09aa6d66d` | 171 | 58856 | OK |
+| 1 | extractFunds(firma del depósito) | `0x3e14dd52d470d205bb4e1be3334035c763dcb1ccef08ee2f0f580033472e70e4` | 21 | 37312 | OK |
+| 2 | validateFlag(contrato, flag) | `0x0088dfcdd155580b3f2785a461525ffbf73d581d7cbd24f90bdb0ce82c941aab` | 22 | 58856 | OK |
 
 Validación en el contrato base (`checkFlag`): **True**
+
+Corrección: `soluciones/ReplayMeFixed.sol` (firma ligada a acción, contrato, chain id, cuenta y nonce). Prueba en Ganache: `soluciones/prueba_replaymefixed.py`; el ataque revierte y el uso legítimo funciona.
 
 ## Capturas
 
 - `capturas/04_aviso_jugador_registrado.jpg`: aviso de la página de registro cuando la cuenta ya es jugador.
 - `capturas/05_portada_tema_noche.jpg` y `capturas/06_portada_tema_dia.jpg`: portada rediseñada en los dos temas, con los tres retos del grupo.
+- `capturas/07_reto12_firma_deposito.png`, `capturas/08_reto12_ataque_flag.png` y `capturas/09_reto12_correccion_ganache.png`: salida de terminal del Reto 12 (ataque y corrección).

@@ -35,7 +35,7 @@ def http(path, data=None):
     return _opener.open(urllib.request.Request(APP + path, body)).read().decode()
 
 
-BASE = re.search(r'Base Address:\s*(0x[0-9a-fA-F]{40})', http('/')).group(1)
+BASE = re.search(r"(?:Base Address:\s*|base_add = ')(0x[0-9a-fA-F]{40})", http('/')).group(1)
 base = w3.eth.contract(address=BASE, abi=ABI['1000'])
 
 
