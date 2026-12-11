@@ -1,50 +1,14 @@
 # Evidencia de los retos del grupo
 
-Entorno local: Ganache (cadena 1337) y aplicación Level Up. Jugador de prueba `0x9400f8e959374b73c710C7FafB2e55A19b3C5fAc`. Se documentan los seis retos del grupo: 0, 5 y 12 (integrante 1) y 9, 10 y 13 (integrante 2). Cada uno se desplegó desde la aplicación, se resolvió con transacciones del jugador y se validó con `validateFlag` en el contrato base.
+Entorno local: Ganache (cadena 1337) y aplicación Level Up. Jugador de prueba `0x9400f8e959374b73c710C7FafB2e55A19b3C5fAc`. Se documentan los tres retos del grupo: 9 y 10 (integrante 2) y 12 (integrante 1). Cada uno se desplegó desde la aplicación, se resolvió con transacciones del jugador y se validó con `validateFlag` en el contrato base.
 
 | Nivel | Reto | Puntos | Contrato | Validado |
 |---|---|---|---|---|
-| 0 | Interact | 25 | `0x0E7fE86d0E8f57C332FD02C58BF6Ff4113dda390` | Sí |
-| 5 | Relottery | 250 | `0xEa192ba78A778f68a9d48EF5bC9722ac960d39a7` | Sí |
 | 9 | Rich_Club | 250 | `0xBcc9bFa0fe3b2445644530a6Eb1481DCB97bFfE8` | Sí |
 | 10 | Deny_To_Me | 200 | `0x7e1C8B417C6A2386Db80474466D9F0C76E786048` | Sí |
 | 12 | Replay_Me | 250 | `0x9Db7414734A6CBA021685D5a4E8629514E168E03` | Sí |
-| 13 | Guess_my_number | 200 | `0xd0200233Bf1cF8d01A767Fc4185154D95Af395C9` | Sí |
 
-**Total de puntos:** 1175.
-
-## Nivel 0: Interact (25 puntos)
-
-**Tipo de fallo:** Tutorial
-
-El contrato entrega la flag con `getFlag()`; sirve para aprender el flujo: desplegar, consultar y validar.
-
-- Contrato del reto: `0x0E7fE86d0E8f57C332FD02C58BF6Ff4113dda390`
-- Flag obtenida: `57246293100111435626315339879288739952`
-
-| # | Transacción | Hash | Bloque | Gas | Estado |
-|---|---|---|---|---|---|
-| 1 | validateFlag(contrato, flag) | `0xade4c56e2c2268582412de91c09d66640d7dcc215d7ace12df571c0eeb3b5a77` | 107 | 58844 | OK |
-
-Validación en el contrato base (`checkFlag`): **True**
-
-## Nivel 5: Relottery (250 puntos)
-
-**Tipo de fallo:** Datos `private` legibles en la cadena
-
-El número de la lotería está en el slot 3. Se compra un boleto, se acierta con `ganarLottery(n)` y se cobra todo el saldo, requisito de `getFlag()`.
-
-- Contrato del reto: `0xEa192ba78A778f68a9d48EF5bC9722ac960d39a7`
-- Flag obtenida: `47906569181034691578563859409566499785`
-- Observación: numero secreto leido del slot 3: 33787
-
-| # | Transacción | Hash | Bloque | Gas | Estado |
-|---|---|---|---|---|---|
-| 1 | pagarBoleto() | `0x30fdfcae4453df5e12eccd848b26ed402f585fbdda2d48cecc7f423437c67d02` | 128 | 66086 | OK |
-| 2 | ganarLottery(33787) | `0xa608653edbe96bc86b5dfb7fbb3fffd49abc530eefebe55a7dc44a34611951c3` | 129 | 33793 | OK |
-| 3 | validateFlag(contrato, flag) | `0x64f922bac1ac43e893946fe0a35e22cf6d8586771ff05ecdefeb2186c24a25b0` | 130 | 58844 | OK |
-
-Validación en el contrato base (`checkFlag`): **True**
+**Total de puntos:** 700.
 
 ## Nivel 9: Rich_Club (250 puntos)
 
@@ -98,24 +62,7 @@ El depósito del servidor deja en la cadena `(hash, v, r, s)`. Nada impide reuti
 
 Validación en el contrato base (`checkFlag`): **True**
 
-## Nivel 13: Guess_my_number (200 puntos)
-
-**Tipo de fallo:** `delegatecall` y dato `private`
-
-El número secreto está en el slot 1, que el contrato comparte con Numbers vía `delegatecall`. `guess(n)` ejecutado en el contexto de Guess deja al jugador como `owner`.
-
-- Contrato del reto: `0xd0200233Bf1cF8d01A767Fc4185154D95Af395C9`
-- Flag obtenida: `320827441580508894202980809510671396282`
-- Observación: numero secreto leido del slot 1: 2901
-
-| # | Transacción | Hash | Bloque | Gas | Estado |
-|---|---|---|---|---|---|
-| 1 | execution_function(b'\x91\x89\xfe\xc1\x00\x00\x00\x00\x00\x) | `0x89bd6adfba4f502af1269b3dcabcbebe18c94eb67c386a5de3da243e4a39d115` | 175 | 35548 | OK |
-| 2 | validateFlag(contrato, flag) | `0xdd6753c015a7bc6ac5bf13ce6b23305d2981862e6b41a47dd26ac97a854118dd` | 176 | 58856 | OK |
-
-Validación en el contrato base (`checkFlag`): **True**
-
 ## Capturas
 
 - `capturas/04_aviso_jugador_registrado.jpg`: aviso de la página de registro cuando la cuenta ya es jugador.
-- `capturas/05_portada_tema_noche.jpg` y `capturas/06_portada_tema_dia.jpg`: portada rediseñada en los dos temas, con los seis retos del grupo.
+- `capturas/05_portada_tema_noche.jpg` y `capturas/06_portada_tema_dia.jpg`: portada rediseñada en los dos temas, con los tres retos del grupo.

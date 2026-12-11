@@ -1,58 +1,4 @@
 {
-  "0": {
-    "contract": "0x0E7fE86d0E8f57C332FD02C58BF6Ff4113dda390",
-    "flag": "57246293100111435626315339879288739952",
-    "flagOK": true,
-    "notes": [],
-    "txs": [
-      {
-        "label": "validateFlag(contrato, flag)",
-        "hash": "0xade4c56e2c2268582412de91c09d66640d7dcc215d7ace12df571c0eeb3b5a77",
-        "block": 107,
-        "gasUsed": 58844,
-        "status": 1,
-        "valueWei": 0,
-        "gasPriceGwei": 2.0
-      }
-    ]
-  },
-  "5": {
-    "contract": "0xEa192ba78A778f68a9d48EF5bC9722ac960d39a7",
-    "flag": "47906569181034691578563859409566499785",
-    "flagOK": true,
-    "notes": [
-      "numero secreto leido del slot 3: 33787"
-    ],
-    "txs": [
-      {
-        "label": "pagarBoleto()",
-        "hash": "0x30fdfcae4453df5e12eccd848b26ed402f585fbdda2d48cecc7f423437c67d02",
-        "block": 128,
-        "gasUsed": 66086,
-        "status": 1,
-        "valueWei": 1000000,
-        "gasPriceGwei": 2.0
-      },
-      {
-        "label": "ganarLottery(33787)",
-        "hash": "0xa608653edbe96bc86b5dfb7fbb3fffd49abc530eefebe55a7dc44a34611951c3",
-        "block": 129,
-        "gasUsed": 33793,
-        "status": 1,
-        "valueWei": 0,
-        "gasPriceGwei": 2.0
-      },
-      {
-        "label": "validateFlag(contrato, flag)",
-        "hash": "0x64f922bac1ac43e893946fe0a35e22cf6d8586771ff05ecdefeb2186c24a25b0",
-        "block": 130,
-        "gasUsed": 58844,
-        "status": 1,
-        "valueWei": 0,
-        "gasPriceGwei": 2.0
-      }
-    ]
-  },
   "9": {
     "contract": "0xBcc9bFa0fe3b2445644530a6Eb1481DCB97bFfE8",
     "flag": "236129714664011749584082135376076868255",
@@ -146,34 +92,6 @@
         "label": "validateFlag(contrato, flag)",
         "hash": "0x8cea3d8a79670fb76f5939be5799d781ec033a31d93ee12b07f2ccf09aa6d66d",
         "block": 171,
-        "gasUsed": 58856,
-        "status": 1,
-        "valueWei": 0,
-        "gasPriceGwei": 2.0
-      }
-    ]
-  },
-  "13": {
-    "contract": "0xd0200233Bf1cF8d01A767Fc4185154D95Af395C9",
-    "flag": "320827441580508894202980809510671396282",
-    "flagOK": true,
-    "notes": [
-      "numero secreto leido del slot 1: 2901"
-    ],
-    "txs": [
-      {
-        "label": "execution_function(b'\\x91\\x89\\xfe\\xc1\\x00\\x00\\x00\\x00\\x00\\x)",
-        "hash": "0x89bd6adfba4f502af1269b3dcabcbebe18c94eb67c386a5de3da243e4a39d115",
-        "block": 175,
-        "gasUsed": 35548,
-        "status": 1,
-        "valueWei": 0,
-        "gasPriceGwei": 2.0
-      },
-      {
-        "label": "validateFlag(contrato, flag)",
-        "hash": "0xdd6753c015a7bc6ac5bf13ce6b23305d2981862e6b41a47dd26ac97a854118dd",
-        "block": 176,
         "gasUsed": 58856,
         "status": 1,
         "valueWei": 0,
